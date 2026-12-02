@@ -1,0 +1,394 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Profile | MediMate</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/profile.css' %}">
+
+</head>
+
+<body class="patient-profile-page">
+
+    <!-- HEADER -->
+
+    <header class="profile-header">
+
+        <a href="{% url 'dashboard' %}" class="profile-brand">
+            <span class="profile-brand-icon">M</span>
+
+            <span>
+                <strong>MediMate</strong>
+                <small>Patient Care Portal</small>
+            </span>
+        </a>
+
+        <a href="{% url 'dashboard' %}" class="back-dashboard">
+            ← Dashboard
+        </a>
+
+    </header>
+
+
+    <main class="profile-page-container">
+
+        <!-- PAGE TITLE -->
+
+        <div class="profile-page-heading">
+
+            <div>
+                <h1>My Profile</h1>
+                <p>Manage your personal information and view your health details.</p>
+            </div>
+
+            <span class="account-badge">● Active Account</span>
+
+        </div>
+
+
+        <!-- SUCCESS MESSAGES -->
+
+        {% if messages %}
+
+            {% for message in messages %}
+
+                <div class="profile-message">
+                    {{ message }}
+                </div>
+
+            {% endfor %}
+
+        {% endif %}
+
+
+        <!-- PATIENT IDENTITY CARD -->
+
+        <section class="identity-card">
+
+            <div class="identity-left">
+
+                {% if profile.profile_image %}
+
+                    <img
+                        src="{{ profile.profile_image.url }}"
+                        class="large-profile-photo"
+                        alt="Patient Profile Photo"
+                    >
+
+                {% else %}
+
+                    <div class="large-profile-photo profile-initial">
+                        {{ request.user.username|first|upper }}
+                    </div>
+
+                {% endif %}
+
+
+                <div class="identity-details">
+
+                    <span class="identity-label">PATIENT PROFILE</span>
+
+                    <h2>
+                        {{ request.user.get_full_name|default:request.user.username }}
+                    </h2>
+
+                    <p>
+                        Patient ID: {{ profile.patient_id|default:"Not assigned" }}
+                    </p>
+
+                    <p>
+                        Registered Patient
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="identity-actions">
+
+                <a href="{% url 'edit_profile' %}"
+                   class="profile-primary-button">
+                    Change Photo
+                </a>
+
+                <a href="{% url 'edit_personal_details' %}"
+                   class="profile-secondary-button">
+                    Edit Details
+                </a>
+
+                {% if profile.profile_image %}
+
+                    <form method="POST"
+                          action="{% url 'delete_profile_image' %}">
+
+                        {% csrf_token %}
+
+                        <button
+                            type="submit"
+                            class="delete-photo-button"
+                            onclick="return confirm('Delete your profile picture?')">
+
+                            Remove Photo
+
+                        </button>
+
+                    </form>
+
+                {% endif %}
+
+            </div>
+
+        </section>
+
+
+        <!-- PERSONAL INFORMATION -->
+
+        <section class="profile-information-card">
+
+            <div class="profile-section-heading">
+
+                <div>
+                    <h2>Personal Information</h2>
+                    <p>Your basic patient details.</p>
+                </div>
+
+                <a href="{% url 'edit_personal_details' %}">
+                    Edit Information
+                </a>
+
+            </div>
+
+
+            <div class="information-grid">
+
+                <div class="information-item">
+                    <span>First Name</span>
+                    <strong>{{ request.user.first_name|default:"Not provided" }}</strong>
+                </div>
+
+                <div class="information-item">
+                    <span>Last Name</span>
+                    <strong>{{ request.user.last_name|default:"Not provided" }}</strong>
+                </div>
+
+                <div class="information-item">
+                    <span>Date of Birth</span>
+                    <strong>{{ profile.date_of_birth|date:"d M Y"|default:"Not provided" }}</strong>
+                </div>
+
+                <div class="information-item">
+                    <span>Age</span>
+
+                    <strong>
+                        {% if profile.age != None %}
+                            {{ profile.age }} Years
+                        {% else %}
+                            Not provided
+                        {% endif %}
+                    </strong>
+
+                </div>
+
+                <div class="information-item">
+                    <span>Gender</span>
+                    <strong>{{ profile.gender|default:"Not provided" }}</strong>
+                </div>
+
+                <div class="information-item">
+                    <span>Patient ID</span>
+                    <strong>{{ profile.patient_id|default:"Not assigned" }}</strong>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CONTACT INFORMATION -->
+
+        <section class="profile-information-card">
+
+            <div class="profile-section-heading">
+
+                <div>
+                    <h2>Contact Information</h2>
+                    <p>Your communication and residential details.</p>
+                </div>
+
+                <a href="{% url 'edit_personal_details' %}">
+                    Edit Information
+                </a>
+
+            </div>
+
+
+            <div class="information-grid">
+
+                <div class="information-item">
+                    <span>Email Address</span>
+                    <strong>{{ request.user.email|default:"Not provided" }}</strong>
+                </div>
+
+                <div class="information-item">
+                    <span>Mobile Number</span>
+                    <strong>{{ profile.phone_number|default:"Not provided" }}</strong>
+                </div>
+
+                <div class="information-item full-information">
+                    <span>Residential Address</span>
+                    <strong>{{ profile.address|default:"Not provided"|linebreaksbr }}</strong>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- EMERGENCY CONTACT -->
+
+        <section class="profile-information-card">
+
+            <div class="profile-section-heading">
+
+                <div>
+                    <h2>Emergency Contact</h2>
+                    <p>Person to contact in case of an emergency.</p>
+                </div>
+
+                <a href="{% url 'edit_personal_details' %}">
+                    Edit Contact
+                </a>
+
+            </div>
+
+
+            <div class="information-grid">
+
+                <div class="information-item">
+                    <span>Contact Name</span>
+                    <strong>{{ profile.emergency_contact_name|default:"Not provided" }}</strong>
+                </div>
+
+                <div class="information-item">
+                    <span>Relationship</span>
+                    <strong>{{ profile.emergency_contact_relationship|default:"Not provided" }}</strong>
+                </div>
+
+                <div class="information-item">
+                    <span>Emergency Phone</span>
+                    <strong>{{ profile.emergency_contact_phone|default:"Not provided" }}</strong>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- MEDICAL INFORMATION -->
+
+<!-- MEDICAL INFORMATION -->
+
+<section class="profile-information-card">
+
+    <div class="profile-section-heading">
+
+        <div>
+            <h2>Medical Information</h2>
+            <p>Your health details and known allergies.</p>
+        </div>
+
+        <a href="{% url 'edit_personal_details' %}">
+            Edit Information
+        </a>
+
+    </div>
+
+    <div class="information-grid">
+
+        <div class="information-item">
+
+            <span>Blood Group</span>
+
+            <strong>
+                {{ profile.blood_group|default:"Not provided" }}
+            </strong>
+
+        </div>
+
+        <div class="information-item">
+
+            <span>Known Allergies</span>
+
+            <strong>
+                {{ profile.allergies|default:"Not provided" }}
+            </strong>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+        <!-- ACCOUNT INFORMATION -->
+
+        <section class="profile-information-card">
+
+            <div class="profile-section-heading">
+
+                <div>
+                    <h2>Account Information</h2>
+                    <p>Your MediMate account details.</p>
+                </div>
+
+            </div>
+
+
+            <div class="information-grid">
+
+                <div class="information-item">
+                    <span>Username</span>
+                    <strong>{{ request.user.username }}</strong>
+                </div>
+
+                <div class="information-item">
+                    <span>Registration Date</span>
+                    <strong>{{ request.user.date_joined|date:"d M Y" }}</strong>
+                </div>
+
+                <div class="information-item">
+                    <span>Account Status</span>
+                    <strong class="active-text">Active</strong>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <footer class="profile-footer">
+
+            <p>
+                © 2026 MediMate | Smart Patient Care Portal
+            </p>
+
+            <p>Your Health, Our Priority.</p>
+
+        </footer>
+
+
+    </main>
+
+</body>
+</html>

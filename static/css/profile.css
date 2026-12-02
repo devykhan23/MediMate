@@ -1,0 +1,475 @@
+
+/* =====================================
+   MEDIMATE - PATIENT PROFILE PAGE
+===================================== */
+
+.patient-profile-page {
+    margin: 0;
+    background: #f3f7f8;
+    color: #344b55;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* Header */
+
+.profile-header {
+    background: #ffffff;
+    min-height: 82px;
+    padding: 15px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #e3ebee;
+}
+
+.profile-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #087f75;
+    text-decoration: none;
+}
+
+.profile-brand-icon {
+    width: 46px;
+    height: 46px;
+    background: #087f75;
+    color: white;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.profile-brand strong {
+    display: block;
+    font-size: 24px;
+}
+
+.profile-brand small {
+    display: block;
+    color: #82939a;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.back-dashboard {
+    color: #087f75;
+    font-weight: 600;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+/* Main profile page */
+
+.profile-page-container {
+    width: 92%;
+    max-width: 1150px;
+    margin: 35px auto;
+}
+
+.profile-page-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.profile-page-heading h1 {
+    color: #214e57;
+    margin: 0 0 7px;
+    font-size: 27px;
+}
+
+.profile-page-heading p {
+    color: #829197;
+    margin: 0;
+    font-size: 14px;
+}
+
+.account-badge {
+    background: #e2f5eb;
+    color: #168354;
+    border-radius: 20px;
+    padding: 8px 13px;
+    font-size: 12px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+/* Identity card */
+
+.identity-card {
+    background: white;
+    border: 1px solid #e4ecee;
+    border-radius: 16px;
+    padding: 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    box-shadow: 0 4px 17px rgba(30, 65, 75, 0.04);
+    margin-bottom: 22px;
+}
+
+.identity-left {
+    display: flex;
+    align-items: center;
+    gap: 23px;
+    min-width: 0;
+}
+
+.large-profile-photo {
+    width: 112px;
+    height: 112px;
+    min-width: 112px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #dff1ed;
+}
+
+.profile-initial {
+    background: #087f75;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 42px;
+    font-weight: bold;
+}
+
+.identity-label {
+    color: #8b9ba1;
+    font-size: 10px;
+    letter-spacing: 1.4px;
+    font-weight: bold;
+}
+
+.identity-details h2 {
+    margin: 7px 0;
+    color: #214e57;
+    font-size: 23px;
+}
+
+.identity-details p {
+    color: #72858c;
+    font-size: 13px;
+    margin: 5px 0;
+}
+
+.identity-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.identity-actions form {
+    margin: 0;
+}
+
+/* Buttons */
+
+.profile-primary-button,
+.profile-secondary-button,
+.delete-photo-button {
+    display: inline-block;
+    padding: 11px 17px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+.profile-primary-button {
+    background: #087f75;
+    color: white;
+    border: 1px solid #087f75;
+}
+
+.profile-primary-button:hover {
+    background: #06665f;
+}
+
+.profile-secondary-button {
+    background: white;
+    color: #087f75;
+    border: 1px solid #cfe2df;
+}
+
+.profile-secondary-button:hover {
+    background: #eff8f6;
+}
+
+.delete-photo-button {
+    background: white;
+    border: 1px solid #f0d3d3;
+    color: #b44747;
+}
+
+.delete-photo-button:hover {
+    background: #fff5f5;
+}
+
+/* Information cards */
+
+.profile-information-card {
+    background: white;
+    border: 1px solid #e5edef;
+    border-radius: 14px;
+    padding: 26px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 15px rgba(30, 65, 75, 0.035);
+}
+
+.profile-section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    border-bottom: 1px solid #edf1f2;
+    padding-bottom: 16px;
+    margin-bottom: 20px;
+}
+
+.profile-section-heading h2,
+.profile-information-card > h2 {
+    color: #176b69;
+    font-size: 18px;
+    margin: 0 0 5px;
+}
+
+.profile-section-heading p {
+    color: #89979c;
+    font-size: 12px;
+    margin: 0;
+}
+
+.profile-section-heading a {
+    color: #087f75;
+    font-size: 12px;
+    font-weight: bold;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.profile-section-heading a:hover {
+    text-decoration: underline;
+}
+
+.information-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.information-item {
+    background: #f7fafb;
+    border: 1px solid #eaf0f1;
+    border-radius: 9px;
+    padding: 15px;
+    min-width: 0;
+}
+
+.information-item span {
+    display: block;
+    color: #83939a;
+    font-size: 11px;
+    margin-bottom: 7px;
+    font-weight: 600;
+}
+
+.information-item strong {
+    display: block;
+    color: #31545d;
+    font-size: 14px;
+    font-weight: 650;
+    overflow-wrap: anywhere;
+}
+
+.full-information {
+    grid-column: 1 / -1;
+}
+
+.read-only-badge {
+    color: #637b84;
+    background: #eef3f4;
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.medical-note {
+    margin-top: 18px;
+    padding: 12px 15px;
+    background: #f1f8f7;
+    color: #66817f;
+    font-size: 12px;
+    border-radius: 8px;
+    line-height: 1.6;
+}
+
+.active-text {
+    color: #168354 !important;
+}
+
+/* Messages */
+
+.profile-message {
+    background: #e5f6ed;
+    border: 1px solid #c7ead5;
+    color: #17734d;
+    padding: 13px 17px;
+    border-radius: 9px;
+    margin-bottom: 20px;
+    font-size: 13px;
+}
+
+/* Edit details form */
+
+.edit-details-container {
+    width: 92%;
+    max-width: 900px;
+    margin: 35px auto;
+}
+
+.details-form .profile-information-card h2 {
+    margin-bottom: 20px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.full-form-field {
+    grid-column: 1 / -1;
+}
+
+.form-field label {
+    font-size: 13px;
+    color: #47636b;
+    font-weight: 600;
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #dce7e9;
+    border-radius: 8px;
+    background: white;
+    color: #344b55;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+}
+
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+    border-color: #087f75;
+    box-shadow: 0 0 0 3px rgba(8, 127, 117, 0.08);
+}
+
+.form-error {
+    color: #c0392b;
+    font-size: 12px;
+    margin: 0;
+}
+
+.form-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 22px 0;
+}
+
+/* Footer */
+
+.profile-footer {
+    text-align: center;
+    padding: 22px;
+    color: #82939a;
+    font-size: 12px;
+    border-top: 1px solid #e4ecee;
+    margin-top: 30px;
+}
+
+/* Responsive */
+
+@media (max-width: 700px) {
+
+    .profile-page-container,
+    .edit-details-container {
+        width: 94%;
+    }
+
+    .identity-card {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .identity-actions {
+        width: 100%;
+    }
+
+    .profile-page-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .profile-header {
+        padding: 15px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .full-form-field {
+        grid-column: auto;
+    }
+
+}
+
+@media (max-width: 450px) {
+
+    .identity-left {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .information-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .full-information {
+        grid-column: auto;
+    }
+
+    .identity-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .identity-actions > * {
+        width: 100%;
+        text-align: center;
+    }
+
+}

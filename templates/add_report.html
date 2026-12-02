@@ -1,0 +1,30 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Medical Reports - MediMate</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body class="dashboard-body">
+
+<div class="dash-card" style="max-width:500px;margin:60px auto;">
+    <h2>Add Medical Report</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <p>Report Name</p>
+        <input type="text" name="report_name" required>
+
+        <p>Report Date</p>
+        <input type="date" name="report_date" required>
+
+        <p>Description</p>
+        <textarea name="description"></textarea>
+
+        <button type="submit">Save Report</button>
+    </form>
+</div>
+
+</body>
+</html>

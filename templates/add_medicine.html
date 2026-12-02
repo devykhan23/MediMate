@@ -1,0 +1,30 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Medicine Reminder - MediMate</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body class="dashboard-body">
+
+<div class="dash-card" style="max-width:500px;margin:60px auto;">
+    <h2>Add Medicine Reminder</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <p>Medicine Name</p>
+        <input type="text" name="medicine_name" required>
+
+        <p>Dosage</p>
+        <input type="text" name="dosage" placeholder="Example: 1 tablet" required>
+
+        <p>Reminder Time</p>
+        <input type="time" name="reminder_time" required>
+
+        <button type="submit">Save Reminder</button>
+    </form>
+</div>
+
+</body>
+</html>

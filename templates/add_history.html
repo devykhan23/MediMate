@@ -1,0 +1,30 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Medical History - MediMate</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body class="dashboard-body">
+
+<div class="dash-card" style="max-width:500px;margin:60px auto;">
+    <h2>Add Medical History</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <p>Doctor Name</p>
+        <input type="text" name="doctor_name" required>
+
+        <p>Visit Date</p>
+        <input type="date" name="visit_date" required>
+
+        <p>Description</p>
+        <textarea name="description" required></textarea>
+
+        <button type="submit">Save History</button>
+    </form>
+</div>
+
+</body>
+</html>

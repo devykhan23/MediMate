@@ -1,0 +1,406 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MediMate | Patient Dashboard</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/dashboard-enhancements.css' %}">
+</head>
+
+<body class="dashboard-body">
+
+    <!-- Header -->
+   
+<!-- PROFESSIONAL MEDIMATE HEADER -->
+
+<header class="topbar">
+
+    <div class="brand-area">
+
+        <div class="brand-icon">M</div>
+
+        <div class="brand-text">
+            <h1>MediMate</h1>
+            <span>SMART PATIENT CARE PORTAL</span>
+        </div>
+
+    </div>
+
+    <div class="profile">
+
+        <div class="user-information">
+
+            <span class="user-label">PATIENT ACCOUNT</span>
+
+            <strong>{{ patient_name }}</strong>
+
+        </div>
+
+        <a href="{% url 'profile' %}" class="header-profile-link">
+            My Profile
+        </a>
+
+        <form method="POST" action="{% url 'logout' %}">
+            {% csrf_token %}
+
+            <button type="submit" class="logout-btn">
+                Logout
+            </button>
+        </form>
+
+    </div>
+
+</header>
+
+
+<!-- PATIENT NAVIGATION -->
+
+    <nav class="main-navigation">
+
+        <a href="#appointments">Appointments</a>
+        <a href="#queue">Smart Queue</a>
+        <a href="#medicines">Medicines</a>
+        <a href="#history">Medical History</a>
+        <a href="#reports">Reports</a>
+        <a href="#wellness">Health & Wellness</a>
+
+
+    </nav>
+
+    <!-- Main Dashboard -->
+    <main class="dashboard-container">
+
+        <!-- Patient Profile -->
+        <section class="patient-profile">
+
+            <a href="{% url 'profile' %}" class="profile-link">
+
+                {% if profile.profile_image %}
+
+                    <img src="{{ profile.profile_image.url }}"
+                         alt="Profile Picture"
+                         class="profile-avatar">
+
+                {% else %}
+
+                    <div class="profile-avatar">
+                        {{ patient_name|first|upper }}
+                    </div>
+
+                {% endif %}
+
+            </a>
+
+            <div class="profile-details">
+
+                <h2>{{ patient_name }}</h2>
+
+            <p>
+                Patient ID: {{ profile.patient_id|default:"Not assigned" }}
+            </p>
+
+            <p>
+                Age:
+
+                {% if age %}
+                    {{ age }} Years
+                {% else %}
+                    Not provided
+                {% endif %}
+
+               |
+
+               Blood Group: {{ blood_group|default:"Not provided" }}
+            </p>
+
+                <span class="profile-status">
+                    ● Active Patient
+                </span>
+
+                <br>
+
+                <a href="{% url 'profile' %}" class="edit-profile-link">
+                    View My Profile →
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- Welcome Section -->
+        
+<!-- PROFESSIONAL WELCOME BANNER -->
+
+<section class="welcome-section">
+
+    <div class="welcome-content">
+
+        <span class="welcome-label">
+            MEDIMATE PATIENT PORTAL
+        </span>
+
+        <h2>Hello, {{ patient_name }}!</h2>
+
+        <p>
+            Welcome to your personal healthcare dashboard.
+            View your appointments, prescriptions and medical
+            records in one convenient place.
+        </p>
+
+    </div>
+
+
+</section>
+
+        <!-- Healthcare Overview -->
+        <h2 class="section-heading">
+            Your Healthcare Overview
+        </h2>
+
+        <!-- Dashboard Grid -->
+        <section class="dashboard-grid">
+
+            
+<!-- APPOINTMENTS -->
+
+<div class="dash-card" id="appointments">
+
+    <h2>My Appointments</h2>
+
+    {% for appointment in appointments %}
+
+        <div class="detail-item">
+
+            <h3>{{ appointment.doctor_name }}</h3>
+
+            <p>
+                Date: {{ appointment.appointment_date|date:"d M Y" }}
+            </p>
+
+            <p>
+                Time: {{ appointment.appointment_time|time:"h:i A" }}
+            </p>
+
+            <p>
+                Reason: {{ appointment.reason|default:"Not specified" }}
+            </p>
+
+            <span class="status">
+                {{ appointment.status }}
+            </span>
+
+        </div>
+
+    {% empty %}
+
+        <p class="empty-message">
+            No appointments available.
+        </p>
+
+    {% endfor %}
+
+</div>
+
+
+            <!-- 2. Smart Queue -->
+            <div class="dash-card" id="queue">
+
+                <h2>Smart Queue</h2>
+
+                <div class="queue-content">
+
+                    <p>Your Current Token Number</p>
+
+                    <h1 class="token-number">
+                        {{ current_token|default:"--" }}
+                    </h1>
+
+                    <div class="queue-details">
+
+                        <p>
+                            <strong>Status:</strong>
+                            {{ queue_status|default:"Not Assigned" }}
+                        </p>
+
+                        <p>
+                            <strong>People Ahead:</strong>
+                            {{ people_ahead|default_if_none:"--" }}
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            
+<!-- MEDICINE REMINDERS -->
+
+<div class="dash-card" id="medicines">
+
+    <h2>My Medicine Reminders</h2>
+
+    {% for medicine in medicines %}
+
+        <div class="detail-item">
+
+            <h3>{{ medicine.medicine_name }}</h3>
+
+            <p>
+                Dosage: {{ medicine.dosage }}
+            </p>
+
+            <p>
+                Reminder Time:
+                {{ medicine.reminder_time|time:"h:i A" }}
+            </p>
+
+        </div>
+
+    {% empty %}
+
+        <p class="empty-message">
+            No medicine reminders available.
+        </p>
+
+    {% endfor %}
+
+</div>
+
+            
+<!-- MEDICAL HISTORY -->
+
+<div class="dash-card" id="history">
+
+    <h2>My Medical History</h2>
+
+    {% for record in history %}
+
+        <div class="detail-item">
+
+            <h3>{{ record.doctor_name }}</h3>
+
+            <p>
+                Visit Date: {{ record.visit_date|date:"d M Y" }}
+            </p>
+
+            <p>
+                {{ record.description }}
+            </p>
+
+        </div>
+
+    {% empty %}
+
+        <p class="empty-message">
+            No medical history available.
+        </p>
+
+    {% endfor %}
+
+</div>
+
+
+<!-- MEDICAL REPORTS -->
+
+<div class="dash-card" id="reports">
+
+    <h2>My Medical Reports</h2>
+
+    {% for report in reports %}
+
+        <div class="detail-item">
+
+            <h3>{{ report.report_name }}</h3>
+
+            <p>
+                Report Date: {{ report.report_date|date:"d M Y" }}
+            </p>
+
+            <p>
+                {{ report.description }}
+            </p>
+
+            <span class="status">
+                Available
+            </span>
+
+        </div>
+
+    {% empty %}
+
+        <p class="empty-message">
+            No medical reports available.
+        </p>
+
+    {% endfor %}
+
+</div>
+
+
+<!-- 6. HEALTH AND WELLNESS -->
+
+            <div class="dash-card" id="wellness">
+
+                <h2>Health & Wellness</h2>
+
+                <p class="wellness-intro">
+                    Small healthy habits can support your overall wellbeing.
+                </p>
+
+                <div class="wellness-item">
+
+                     <span class="wellness-icon"></span>
+
+                <div>
+                    <h3>Stay Hydrated</h3>
+                    <p>Remember to drink water regularly throughout the day.</p>
+                </div>
+
+            </div>
+
+            <div class="wellness-item">
+
+                <span class="wellness-icon"></span>
+
+                <div>
+                    <h3>Maintain Healthy Sleep</h3>
+                    <p>Follow a regular sleep schedule and allow enough time for rest.</p>
+                </div>
+
+            </div>
+
+            <div class="wellness-item">
+
+                <span class="wellness-icon"></span>
+
+                <div>
+                    <h3>Attend Regular Checkups</h3>
+                    <p>Keep track of your scheduled healthcare appointments.</p>
+                </div>
+
+            </div>
+
+        </div>
+
+</section>
+
+        <!-- Footer -->
+        <footer>
+
+            <p>
+                © 2026 MediMate | Your Health, Our Priority
+            </p>
+
+        </footer>
+
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,550 @@
+
+/* ==========================================
+   MEDIMATE - PREMIUM HOSPITAL PORTAL
+   Final visual refinement
+========================================== */
+
+/* General dashboard */
+
+body.dashboard-body {
+    background: #f3f7f8 !important;
+    color: #344b55;
+    font-family: "Segoe UI", Arial, sans-serif;
+    line-height: 1.5;
+}
+
+/* Header */
+
+.dashboard-body .topbar {
+    background: #ffffff !important;
+    color: #24434c;
+    padding: 16px 4%;
+    min-height: 82px;
+    border-bottom: 1px solid #e3ebee;
+    box-shadow: 0 2px 12px rgba(25, 65, 75, 0.05);
+}
+
+.dashboard-body .topbar h1 {
+    color: #087f75 !important;
+    font-size: 27px;
+    font-weight: 750;
+    letter-spacing: -0.5px;
+}
+
+.dashboard-body .profile {
+    gap: 18px;
+}
+
+.dashboard-body .profile span {
+    color: #405b65 !important;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.dashboard-body .logout-btn {
+    background: #087f75;
+    color: #ffffff;
+    border-radius: 8px;
+    padding: 10px 19px;
+    transition: background 0.2s ease;
+}
+
+.dashboard-body .logout-btn:hover {
+    background: #06665f;
+}
+
+/* Navigation */
+
+.dashboard-body .main-navigation {
+    background: #ffffff;
+    justify-content: flex-start;
+    padding: 0 4%;
+    gap: 34px;
+    min-height: 55px;
+    border-bottom: 1px solid #e5edef;
+    box-shadow: none;
+}
+
+.dashboard-body .main-navigation a {
+    color: #536a73;
+    font-weight: 600;
+    font-size: 13px;
+    padding: 18px 0;
+    border-bottom: 3px solid transparent;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+.dashboard-body .main-navigation a:hover {
+    color: #087f75;
+    border-bottom-color: #087f75;
+}
+
+/* Main layout */
+
+.dashboard-body .dashboard-container {
+    width: 94%;
+    max-width: 1400px;
+    margin: 30px auto;
+    padding: 0;
+}
+
+/* Profile panel */
+
+.dashboard-body .patient-profile {
+    background: #ffffff;
+    border: 1px solid #e4ecee;
+    border-radius: 15px;
+    padding: 24px 30px;
+    gap: 24px;
+    box-shadow: 0 4px 16px rgba(30, 65, 75, 0.035);
+}
+
+.dashboard-body .patient-profile .profile-avatar {
+    width: 88px;
+    height: 88px;
+    min-width: 88px;
+    object-fit: cover;
+    border: 3px solid #d8efeb;
+    background: #e9f5f2;
+}
+
+.dashboard-body .profile-details h2 {
+    color: #214b55;
+    font-size: 22px;
+    margin-bottom: 8px;
+}
+
+.dashboard-body .profile-details p {
+    color: #687e86;
+    font-size: 13px;
+}
+
+.dashboard-body .profile-status {
+    display: inline-block;
+    background: #e4f5ec;
+    color: #178052;
+    padding: 5px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+}
+
+.dashboard-body .edit-profile-link {
+    color: #087f75;
+    font-size: 13px;
+    font-weight: 650;
+}
+
+/* Welcome section */
+
+.dashboard-body .welcome-section {
+    background: linear-gradient(110deg, #075d58, #087f75, #12988c);
+    border-radius: 15px;
+    padding: 35px 38px;
+    margin-bottom: 28px;
+    color: white;
+    box-shadow: 0 7px 20px rgba(8, 127, 117, 0.10);
+}
+
+.dashboard-body .welcome-section h2 {
+    font-size: 29px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.dashboard-body .welcome-section p {
+    color: #e1f4f0;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* Patient statistics */
+
+.dashboard-body .patient-info {
+    gap: 18px;
+    margin-bottom: 34px;
+}
+
+.dashboard-body .patient-info > div {
+    background: #ffffff;
+    padding: 21px;
+    border: 1px solid #e5eded;
+    border-top: 3px solid #0c9286;
+    border-radius: 12px;
+    box-shadow: 0 3px 13px rgba(30, 65, 75, 0.035);
+}
+
+.dashboard-body .patient-info span {
+    color: #7a8e94;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.dashboard-body .patient-info h3 {
+    color: #24545b;
+    font-size: 21px;
+    margin-top: 8px;
+}
+
+/* Section title */
+
+.dashboard-body .section-heading {
+    color: #204a54;
+    font-size: 23px;
+    font-weight: 700;
+    margin: 35px 0 20px;
+}
+
+/* Dashboard grid */
+
+.dashboard-body .dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    width: 100%;
+    align-items: start;
+}
+
+/* Main information cards */
+
+.dashboard-body .dash-card {
+    background: #ffffff;
+    padding: 25px;
+    border: 1px solid #e4ecee;
+    border-radius: 14px;
+    box-shadow: 0 4px 16px rgba(30, 65, 75, 0.035);
+    width: 100%;
+    min-width: 0;
+    transition: box-shadow 0.2s ease;
+}
+
+.dashboard-body .dash-card:hover {
+    transform: none;
+    box-shadow: 0 7px 20px rgba(30, 65, 75, 0.075);
+}
+
+.dashboard-body .dash-card h2 {
+    color: #176b69;
+    font-size: 18px;
+    font-weight: 700;
+    padding-bottom: 14px;
+    margin: 0 0 17px;
+    border-bottom: 1px solid #edf1f2;
+}
+
+/* Medical information blocks */
+
+.dashboard-body .detail-item {
+    background: #f7fafb;
+    padding: 17px;
+    border: 1px solid #e7eff0;
+    border-left: 4px solid #16a394;
+    border-radius: 9px;
+    margin-top: 13px;
+}
+
+.dashboard-body .detail-item h3 {
+    color: #27525c;
+    font-size: 15px;
+    font-weight: 650;
+    margin-bottom: 10px;
+}
+
+.dashboard-body .detail-item p {
+    color: #687d84;
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 6px 0;
+}
+
+/* Status indicators */
+
+.dashboard-body .status {
+    display: inline-block;
+    background: #e3f5eb;
+    color: #178052;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    margin-top: 6px;
+}
+
+/* Smart Queue */
+
+.dashboard-body .queue-content {
+    background: #f5faf9;
+    border: 1px solid #e5eeee;
+    border-radius: 12px;
+    padding: 24px;
+    text-align: center;
+}
+
+.dashboard-body .queue-content > p {
+    color: #687d84;
+    font-size: 13px;
+}
+
+.dashboard-body .token-number {
+    font-size: 45px;
+    font-weight: 750;
+    color: #087f75;
+    margin: 13px 0;
+}
+
+.dashboard-body .queue-details {
+    border-top: 1px solid #e1ebea;
+    padding-top: 12px;
+    margin-top: 12px;
+    text-align: left;
+}
+
+.dashboard-body .queue-details p {
+    color: #536c73;
+    font-size: 13px;
+}
+
+/* Empty record messages */
+
+.dashboard-body .empty-message {
+    background: #f7fafb;
+    border: 1px dashed #d6e3e5;
+    border-radius: 9px;
+    padding: 17px;
+    color: #7c9096;
+    font-size: 13px;
+}
+
+/* Remove unwanted underlines */
+
+.dashboard-body .dash-card a,
+.dashboard-body .dash-card h2,
+.dashboard-body .dash-card h3,
+.dashboard-body .dash-card p {
+    text-decoration: none;
+}
+
+/* Footer */
+
+.dashboard-body footer {
+    margin-top: 35px;
+    padding: 24px;
+    border-top: 1px solid #e3ebed;
+    color: #82939a;
+    text-align: center;
+    font-size: 12px;
+}
+
+/* Tablet */
+
+@media (max-width: 900px) {
+
+    .dashboard-body .dashboard-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .dashboard-body .patient-info {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+
+    .dashboard-body .dashboard-container {
+        width: 94%;
+    }
+
+    .dashboard-body .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-body .topbar {
+        flex-wrap: wrap;
+        gap: 14px;
+    }
+
+    .dashboard-body .profile {
+        flex-wrap: wrap;
+    }
+
+    .dashboard-body .main-navigation {
+        overflow-x: auto;
+        justify-content: flex-start;
+        gap: 22px;
+    }
+
+    .dashboard-body .main-navigation a {
+        white-space: nowrap;
+    }
+
+    .dashboard-body .welcome-section {
+        padding: 25px;
+    }
+
+    .dashboard-body .welcome-section h2 {
+        font-size: 23px;
+    }
+
+    .dashboard-body .patient-info {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .dashboard-body .dash-card {
+        padding: 19px;
+    }
+
+}
+
+/* MEDIMATE BRANDING */
+
+.brand-area {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.brand-icon {
+    width: 48px;
+    height: 48px;
+    background: #087f75;
+    color: white;
+    border-radius: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    font-weight: bold;
+}
+
+.brand-text h1 {
+    margin: 0;
+    color: #087f75 !important;
+    font-size: 26px;
+}
+
+.brand-text span {
+    display: block;
+    margin-top: 3px;
+    color: #82939a;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.user-information {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.user-information strong {
+    color: #264b55;
+    font-size: 14px;
+}
+
+.user-label {
+    color: #82939a;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.header-profile-link {
+    color: #087f75;
+    border: 1px solid #d5e8e5;
+    padding: 9px 14px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* WELCOME BANNER */
+
+.welcome-content {
+    max-width: 760px;
+}
+
+.welcome-label {
+    display: inline-block;
+    color: #c8efea;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    margin-bottom: 8px;
+}
+
+.welcome-symbol {
+    width: 90px;
+    height: 90px;
+    min-width: 90px;
+    border: 1px solid rgba(255,255,255,0.35);
+    border-radius: 50%;
+    background: rgba(255,255,255,0.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 65px;
+    font-weight: 200;
+}
+
+@media (max-width: 600px) {
+
+    .topbar {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .profile {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+
+    .welcome-symbol {
+        display: none;
+    }
+
+}
+
+/* HEALTH AND WELLNESS CARD */
+
+.wellness-intro {
+    color: #788b91;
+    font-size: 13px;
+    margin-bottom: 17px;
+    line-height: 1.6;
+}
+
+.wellness-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    padding: 13px;
+    background: #f5faf9;
+    border: 1px solid #e5efed;
+    border-radius: 10px;
+    margin-top: 12px;
+}
+
+.wellness-icon {
+    font-size: 23px;
+    min-width: 28px;
+}
+
+.wellness-item h3 {
+    color: #27545b;
+    font-size: 14px;
+    margin: 0 0 5px;
+}
+
+.wellness-item p {
+    color: #71858b;
+    font-size: 12px;
+    line-height: 1.6;
+    margin: 0;
+}
+

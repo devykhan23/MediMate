@@ -1,0 +1,33 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Appointment - MediMate</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body class="dashboard-body">
+
+<div class="dash-card" style="max-width:500px;margin:60px auto;">
+    <h2>Book Appointment</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <p>Doctor Name</p>
+        <input type="text" name="doctor_name" required>
+
+        <p>Appointment Date</p>
+        <input type="date" name="appointment_date" required>
+
+        <p>Appointment Time</p>
+        <input type="time" name="appointment_time" required>
+
+        <p>Reason</p>
+        <textarea name="reason"></textarea>
+
+        <button type="submit">Book Appointment</button>
+    </form>
+</div>
+
+</body>
+</html>

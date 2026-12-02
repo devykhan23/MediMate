@@ -1,0 +1,27 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Generate Token - MediMate</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body class="dashboard-body">
+
+<div class="dash-card" style="max-width:500px;margin:80px auto;">
+
+    <h2>Smart Queue</h2>
+
+    <p>Generate your queue token with MediMate.</p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <button type="submit">Generate My Token</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

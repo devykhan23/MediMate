@@ -1,0 +1,272 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Personal Details | MediMate</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/profile.css' %}">
+
+</head>
+
+<body class="patient-profile-page">
+
+    <header class="profile-header">
+
+        <a href="{% url 'dashboard' %}" class="profile-brand">
+            <span class="profile-brand-icon">M</span>
+
+            <span>
+                <strong>MediMate</strong>
+                <small>Patient Care Portal</small>
+            </span>
+        </a>
+
+        <a href="{% url 'profile' %}" class="back-dashboard">
+            ← My Profile
+        </a>
+
+    </header>
+
+
+    <main class="edit-details-container">
+
+        <div class="profile-page-heading">
+
+            <div>
+                <h1>Edit Personal Details</h1>
+                <p>Update your personal and contact information.</p>
+            </div>
+
+        </div>
+
+
+        {% if messages %}
+
+            {% for message in messages %}
+
+                <div class="profile-message">
+                    {{ message }}
+                </div>
+
+            {% endfor %}
+
+        {% endif %}
+
+
+        <form method="POST" class="details-form">
+
+            {% csrf_token %}
+
+
+            <!-- PERSONAL INFORMATION -->
+
+            <section class="profile-information-card">
+
+                <h2>Personal Information</h2>
+
+                <div class="form-grid">
+
+                    <div class="form-field">
+                        <label for="{{ form.first_name.id_for_label }}">First Name</label>
+                        {{ form.first_name }}
+
+                        {% for error in form.first_name.errors %}
+                            <p class="form-error">{{ error }}</p>
+                        {% endfor %}
+                    </div>
+
+                    <div class="form-field">
+                        <label for="{{ form.last_name.id_for_label }}">Last Name</label>
+                        {{ form.last_name }}
+
+                        {% for error in form.last_name.errors %}
+                            <p class="form-error">{{ error }}</p>
+                        {% endfor %}
+                    </div>
+
+                    <div class="form-field">
+                        <label for="{{ form.date_of_birth.id_for_label }}">Date of Birth</label>
+                        {{ form.date_of_birth }}
+
+                        {% for error in form.date_of_birth.errors %}
+                            <p class="form-error">{{ error }}</p>
+                        {% endfor %}
+                    </div>
+
+                    <div class="form-field">
+                        <label for="{{ form.gender.id_for_label }}">Gender</label>
+                        {{ form.gender }}
+
+                        {% for error in form.gender.errors %}
+                            <p class="form-error">{{ error }}</p>
+                        {% endfor %}
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- CONTACT INFORMATION -->
+
+            <section class="profile-information-card">
+
+                <h2>Contact Information</h2>
+
+                <div class="form-grid">
+
+                    <div class="form-field full-form-field">
+                        <label for="{{ form.email.id_for_label }}">Email Address</label>
+                        {{ form.email }}
+
+                        {% for error in form.email.errors %}
+                            <p class="form-error">{{ error }}</p>
+                        {% endfor %}
+                    </div>
+
+                    <div class="form-field">
+                        <label for="{{ form.phone_number.id_for_label }}">Mobile Number</label>
+                        {{ form.phone_number }}
+
+                        {% for error in form.phone_number.errors %}
+                            <p class="form-error">{{ error }}</p>
+                        {% endfor %}
+                    </div>
+
+                    <div class="form-field full-form-field">
+                        <label for="{{ form.address.id_for_label }}">Residential Address</label>
+                        {{ form.address }}
+
+                        {% for error in form.address.errors %}
+                            <p class="form-error">{{ error }}</p>
+                        {% endfor %}
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- EMERGENCY CONTACT -->
+
+            <section class="profile-information-card">
+
+                <h2>Emergency Contact</h2>
+
+                <div class="form-grid">
+
+                    <div class="form-field">
+                        <label for="{{ form.emergency_contact_name.id_for_label }}">
+                            Contact Name
+                        </label>
+
+                        {{ form.emergency_contact_name }}
+
+                        {% for error in form.emergency_contact_name.errors %}
+                            <p class="form-error">{{ error }}</p>
+                        {% endfor %}
+                    </div>
+
+                    <div class="form-field">
+                        <label for="{{ form.emergency_contact_relationship.id_for_label }}">
+                            Relationship
+                        </label>
+
+                        {{ form.emergency_contact_relationship }}
+
+                        {% for error in form.emergency_contact_relationship.errors %}
+                            <p class="form-error">{{ error }}</p>
+                        {% endfor %}
+                    </div>
+
+                    <div class="form-field">
+                        <label for="{{ form.emergency_contact_phone.id_for_label }}">
+                            Emergency Phone Number
+                        </label>
+
+                        {{ form.emergency_contact_phone }}
+
+                        {% for error in form.emergency_contact_phone.errors %}
+                            <p class="form-error">{{ error }}</p>
+                        {% endfor %}
+                    </div>
+
+                </div>
+
+            </section>
+
+
+<!-- MEDICAL INFORMATION -->
+
+<section class="profile-information-card">
+
+    <h2>Medical Information</h2>
+
+    <p class="medical-note">
+        Update your blood group and any known allergies.
+        Please enter accurate information.
+    </p>
+
+    <div class="form-grid">
+
+        <div class="form-field">
+
+            <label for="{{ form.blood_group.id_for_label }}">
+                Blood Group
+            </label>
+
+            {{ form.blood_group }}
+
+            {% for error in form.blood_group.errors %}
+                <p class="form-error">{{ error }}</p>
+            {% endfor %}
+
+        </div>
+
+
+        <div class="form-field full-form-field">
+
+            <label for="{{ form.allergies.id_for_label }}">
+                Known Allergies
+            </label>
+
+            {{ form.allergies }}
+
+            {% for error in form.allergies.errors %}
+                <p class="form-error">{{ error }}</p>
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+            <div class="form-actions">
+
+                <button type="submit" class="profile-primary-button">
+                    Save Changes
+                </button>
+
+                <a href="{% url 'profile' %}" class="profile-secondary-button">
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+    </main>
+
+</body>
+</html>

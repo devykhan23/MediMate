@@ -1,0 +1,26 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Appointment Form</title>
+</head>
+<body>
+
+    <h1>Appointment Details</h1>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">Save Appointment</button>
+
+    </form>
+
+    <a href="{% url 'appointment_list' %}">
+        Back to Appointments
+    </a>
+
+</body>
+</html>

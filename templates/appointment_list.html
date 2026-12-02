@@ -1,0 +1,49 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Manage Appointments</title>
+</head>
+<body>
+
+    <h1>My Appointments</h1>
+
+    <a href="{% url 'appointment_create' %}">
+        Add New Appointment
+    </a>
+
+    <hr>
+
+    {% for appointment in appointments %}
+
+        <h3>{{ appointment.doctor_name }}</h3>
+
+        <p>Date: {{ appointment.appointment_date }}</p>
+        <p>Time: {{ appointment.appointment_time }}</p>
+        <p>Reason: {{ appointment.reason }}</p>
+
+        <a href="{% url 'appointment_update' appointment.pk %}">
+            Edit
+        </a>
+
+        |
+
+        <a href="{% url 'appointment_delete' appointment.pk %}">
+            Delete
+        </a>
+
+        <hr>
+
+    {% empty %}
+
+        <p>No appointments found.</p>
+
+    {% endfor %}
+
+    <a href="{% url 'dashboard' %}">
+        Back to Dashboard
+    </a>
+
+</body>
+</html>

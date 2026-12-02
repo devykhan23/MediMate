@@ -1,0 +1,59 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+     <meta name="google-site-verification"
+    content="vQyP173QwxjCXQiWBofjruOLKf6uTvYh1627MPIPkcA" />
+
+    <title>MediMate Signup</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body class="auth-body">
+
+    <div class="auth-card">
+
+        <h1>MediMate</h1>
+
+        <p>Your Smart Healthcare Companion</p>
+
+        <h2>Create Your Account</h2>
+
+        <p>Join MediMate today!</p>
+
+        <form method="POST" id="signupForm">
+            {% csrf_token %}
+
+            {% for field in form %}
+
+                <div class="form-group">
+
+                    <label>{{ field.label }}</label>
+
+                    {{ field }}
+
+                    {% for error in field.errors %}
+                        <p class="error-message">{{ error }}</p>
+                    {% endfor %}
+
+                </div>
+
+            {% endfor %}
+
+            <button type="submit">Sign Up</button>
+
+        </form>
+
+        <p class="auth-link">
+            Already have an account?
+            <a href="{% url 'login' %}">Login</a>
+        </p>
+
+    </div>
+<script src="{% static 'js/signup-validation.js' %}"></script>
+</body>
+</html>
